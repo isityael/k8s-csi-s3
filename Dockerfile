@@ -21,6 +21,8 @@ FROM ${GO_BASE} AS geesefs
 # renovate: datasource=github-releases packageName=yandex-cloud/geesefs
 ARG GEESEFS_VERSION=v0.43.9
 ARG GEESEFS_SOURCE_SHA256=beee3771a2bbe652c49f9e8048b4f3e1ef2f606432d496e8de574c9355cb2dee
+# renovate: datasource=go packageName=github.com/go-jose/go-jose/v4
+ARG GEESEFS_GO_JOSE_VERSION=v4.1.9
 # renovate: datasource=go packageName=golang.org/x/crypto
 ARG GEESEFS_X_CRYPTO_VERSION=v0.61.0
 # renovate: datasource=go packageName=golang.org/x/net
@@ -40,6 +42,7 @@ RUN apk add --no-cache ca-certificates=20260909-r0 curl=8.22.0-r0 && \
 
 WORKDIR /src
 RUN go mod edit \
+      -require=github.com/go-jose/go-jose/v4@${GEESEFS_GO_JOSE_VERSION} \
       -require=golang.org/x/crypto@${GEESEFS_X_CRYPTO_VERSION} \
       -require=golang.org/x/net@${GEESEFS_X_NET_VERSION} \
       -require=google.golang.org/grpc@${GEESEFS_GRPC_VERSION} \
