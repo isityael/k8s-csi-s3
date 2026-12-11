@@ -52,6 +52,13 @@
   ],
   "packageRules": [
     {
+      "description": "Forgejo runner labels are provisioned by infra.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["github-runner"],
+      "matchFileNames": [".forgejo/workflows/**"],
+      "enabled": false
+    },
+    {
       "description": "Label Go dependency updates",
       "matchManagers": [
         "gomod"
