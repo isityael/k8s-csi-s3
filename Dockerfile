@@ -24,7 +24,7 @@ ARG GEESEFS_SOURCE_SHA256=beee3771a2bbe652c49f9e8048b4f3e1ef2f606432d496e8de574c
 # renovate: datasource=go packageName=github.com/go-jose/go-jose/v4
 ARG GEESEFS_GO_JOSE_VERSION=v4.1.9
 # renovate: datasource=go packageName=golang.org/x/crypto
-ARG GEESEFS_X_CRYPTO_VERSION=v0.61.0
+ARG GEESEFS_X_CRYPTO_VERSION=v0.62.0
 # renovate: datasource=go packageName=golang.org/x/net
 ARG GEESEFS_X_NET_VERSION=v0.65.0
 # renovate: datasource=go packageName=google.golang.org/grpc

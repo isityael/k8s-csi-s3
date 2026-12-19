@@ -8,7 +8,7 @@ when:
 
 services:
   docker:
-    image: dhi.io/docker-dind:29.10.1-alpine3.24-dev
+    image: dhi.io/docker-dind:29.10.2-alpine3.24-dev
     privileged: true
     entrypoint: ["dockerd-entrypoint.sh", "--storage-driver=vfs"]
     environment:
@@ -16,7 +16,7 @@ services:
 
 steps:
   - name: privileged-csi-suite
-    image: dhi.io/docker:29.10.1-debian13-cli-dev
+    image: dhi.io/docker:29.10.2-debian13-cli-dev
     environment:
       DOCKER_HOST: tcp://docker:2375
       # The test image copies MinIO from dhi.io.
