@@ -8,15 +8,6 @@ on:
   workflow_dispatch:
 
 jobs:
-  release-policy:
-    runs-on: ubuntu-latest
-    container: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: imagectl check-fork isityael/k8s-csi-s3
-
   validate:
     # The Homelab runners serve this Ubuntu image with a full GNU userland
     # for the upstream Go toolchain.
@@ -25,6 +16,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check downstream image inputs
+        run: hack/verify-fork.sh
 
       - name: Install Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7

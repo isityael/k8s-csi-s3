@@ -12,14 +12,13 @@ on:
       - pkg/**
       - .woodpecker/validate.yaml
       - .woodpecker/release.yaml
-      - .forgejo/workflows/release-tag.yaml
   workflow_dispatch:
 
 jobs:
   release:
     if: github.ref == 'refs/heads/isityael/dhi-hardening' && github.repository == 'isityael/k8s-csi-s3'
     runs-on: ubuntu-latest
-    container: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234
+    container: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2317
     timeout-minutes: 70
     steps:
       - name: Check out complete history
@@ -27,11 +26,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check fork policy
-        run: imagectl check-fork isityael/k8s-csi-s3
       - name: Create immutable release tag
         env:
-          FORGEJO_API_URL: ${{ github.server_url }}/api/v1
-          FORGEJO_REPOSITORY: ${{ github.repository }}
           FORGEJO_TOKEN: ${{ github.token }}
-        run: imagectl release-fork
+        run: infra release tag-next --after validate "$(sed -n 's/^ARG GEESEFS_VERSION=//p' Dockerfile)-yael."
