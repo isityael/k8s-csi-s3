@@ -8,9 +8,18 @@ on:
   workflow_dispatch:
 
 jobs:
+  release-policy:
+    runs-on: ubuntu-latest
+    container: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: imagectl check-fork isityael/k8s-csi-s3
+
   validate:
     # The Homelab runners serve this Ubuntu image with a full GNU userland
-    # for the Go toolchain and downstream policy script.
+    # for the upstream Go toolchain.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -22,9 +31,6 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
-
-      - name: Verify downstream policy
-        run: .ci/test-downstream-policy.sh
 
       - name: Verify formatting
         run: test -z "$(gofmt -l cmd pkg)"
